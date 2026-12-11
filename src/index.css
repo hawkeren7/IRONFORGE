@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0e0b11;
+    color: #f6eedb;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    touch-action: none;
+  }
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', monospace;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud-text-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px #120c14;
+  text-shadow: 0 2px 0 #120c14;
+}
+
+.pixel-panel {
+  background-color: rgba(20, 15, 24, 0.92);
+  border: 2px solid #4c3b4d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 184, 0.12),
+    0 6px 0 #0a070c,
+    0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+.pixel-btn {
+  border: 2px solid #f4a241;
+  background-color: #d96b27;
+  color: #fff6e5;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 244, 214, 0.35),
+    0 4px 0 #7a2d12;
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), background-color 110ms ease, box-shadow 110ms ease;
+}
+
+.pixel-btn:hover {
+  background-color: #ea7c31;
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 244, 214, 0.25),
+    0 1px 0 #7a2d12;
+}
+
+.pixel-btn-secondary {
+  border: 2px solid #59475c;
+  background-color: #251c2c;
+  color: #ede2cc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 204, 0.12),
+    0 3px 0 #110c15;
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), border-color 110ms ease, background-color 110ms ease;
+}
+
+.pixel-btn-secondary:hover {
+  border-color: #9e7b66;
+  background-color: #32263b;
+  transform: translateY(-1px);
+}
+
+.pixel-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #110c15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-btn,
+  .pixel-btn-secondary {
+    transition: none;
+  }
+}
